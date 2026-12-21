@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover ZAVERO dining — thoughtful cuisine, exceptional ingredients and memorable hospitality.">
+<title>Dining | ZAVERO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17231d;--green:#203c30;--gold:#c7a66a;--cream:#f6f3ec;--muted:#777d75;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e0d5;background:#f6f3ec;position:sticky;top:0;z-index:5;padding:0 4%}.brand{font-family:'Playfair Display',serif;font-size:28px;letter-spacing:5px;font-weight:700}.brand span{display:block;font:9px 'DM Sans';letter-spacing:4px;text-align:center;color:var(--gold);margin-top:2px}.nav{display:flex;gap:28px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.nav a:hover{color:#a27c3d}.nav .book{background:var(--green);color:white;padding:13px 19px}
+.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;background:#1c3027;color:white}.hero-copy{padding:100px max(8%,calc((100vw - 1160px)/2));display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:clamp(48px,6vw,76px)/1.04 'Playfair Display',serif;margin:22px 0}.hero p{color:#d2d9d2;line-height:1.8;max-width:430px;font-size:14px}.btn{display:inline-block;background:var(--gold);color:#1c2c23;padding:15px 23px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-top:22px;border:0;cursor:pointer}.hero-img{background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1500&q=85') center/cover;min-height:460px}
+.intro{text-align:center;padding:90px 20px 60px}.intro h2,.section-title{font:clamp(34px,4vw,48px) 'Playfair Display',serif;margin:15px 0}.intro p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:14px}
+.experience{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0 90px}.exp-card{background:white}.exp-card img{width:100%;height:235px;object-fit:cover;display:block}.exp-card div{padding:25px}.exp-card h3{font:25px 'Playfair Display';margin:0 0 10px}.exp-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.menu-section{background:#eae5da;padding:85px 0}.section-head{text-align:center;margin-bottom:38px}.section-head p{color:var(--muted);font-size:13px}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dish{background:#fff;display:grid;grid-template-columns:112px 1fr;min-height:125px}.dish img{width:112px;height:100%;min-height:125px;object-fit:cover}.dish-info{padding:17px 15px}.dish-top{display:flex;justify-content:space-between;gap:8px;font:17px 'Playfair Display'}.price{color:#9b783f;font:600 13px 'DM Sans';white-space:nowrap}.dish p{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.chef{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px;padding:90px 0}.chef img{width:100%;height:440px;object-fit:cover}.chef h2{font:44px/1.1 'Playfair Display';margin:15px 0}.chef p{color:var(--muted);font-size:14px;line-height:1.9}
+.reservation{background:var(--green);color:white;padding:85px 0}.reservation-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}.reservation h2{font:44px 'Playfair Display';margin:14px 0}.reservation p{color:#d1d8d1;font-size:13px;line-height:1.8}.form{background:#fff;color:var(--ink);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.form label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#626b63;display:block;margin-bottom:7px}.form input,.form select,.form textarea{width:100%;padding:13px;border:1px solid #deded7;background:#fbfaf7;font:13px 'DM Sans';outline:none}.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}.full{grid-column:1/-1}.form textarea{min-height:85px;resize:vertical}.form button{grid-column:1/-1;background:var(--gold);border:0;padding:16px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;cursor:pointer}.note{font-size:11px!important;color:#778078!important;grid-column:1/-1;margin:0!important}
+footer{background:#14231c;color:#dce1da;padding:45px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot small{color:#9da89e;font-size:11px}.foot .brand{color:#fff}
+@media(max-width:800px){.nav{gap:12px}.nav a:not(.book){display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:75px 7%}.hero-img{min-height:330px}.experience,.menu-grid{grid-template-columns:1fr 1fr}.chef,.reservation-inner{grid-template-columns:1fr;gap:30px}.chef img{height:320px}}
+@media(max-width:520px){header{height:68px}.brand{font-size:23px}.experience,.menu-grid{grid-template-columns:1fr}.dish{grid-template-columns:100px 1fr}.dish img{width:100px}.form{grid-template-columns:1fr;padding:20px}.full{grid-column:auto}.foot{align-items:flex-start;flex-direction:column}.intro{padding:65px 15px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">ZAVERO<span>HOTELS & RESTAURANTS</span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="#experience">Experience</a><a href="#menu">Menu</a><a class="book" href="#reserve">Reserve a table</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">The art of dining · ZAVERO</div><h1>A table for<br>every occasion.</h1><p>Seasonal inspiration, carefully selected ingredients and warm, thoughtful hospitality. Discover a dining experience made to be remembered.</p><a class="btn" href="#reserve">Reserve your experience</a></div>
+  <div class="hero-img" role="img" aria-label="Elegant restaurant dining table"></div>
+</section>
+<section class="intro wrap"><div class="eyebrow">Welcome to ZAVERO</div><h2>More than a meal.<br>A moment worth sharing.</h2><p>From relaxed lunches to memorable evenings, our approach brings together international inspiration and Mediterranean warmth. Every detail is considered, from the first welcome to the final course.</p></section>
+<section class="wrap experience" id="experience">
+  <article class="exp-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Elegant restaurant interior"><div><h3>Restaurant</h3><p>An inviting setting for beautifully prepared dishes, unhurried conversations and special occasions.</p></div></article>
+  <article class="exp-card"><img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?auto=format&fit=crop&w=900&q=80" alt="Coffee and cafe setting"><div><h3>Café & Lounge</h3><p>Make time for a carefully made coffee, a light bite or a relaxed afternoon pause.</p></div></article>
+  <article class="exp-card"><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=900&q=80" alt="Chef preparing fresh food"><div><h3>Private Dining</h3><p>A more personal setting for celebrations, business gatherings and meaningful moments.</p></div></article>
+</section>
+<section class="menu-section" id="menu"><div class="wrap"><div class="section-head"><div class="eyebrow">A taste of ZAVERO</div><h2 class="section-title">Our signature selection</h2><p>A sample menu concept. Final dishes and prices should be updated to match your restaurant.</p></div>
+<div class="menu-grid">
+  <article class="dish"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&q=80" alt="Fresh seasonal salad"><div class="dish-info"><div class="dish-top"><span>Garden salad</span><span class="price">€12</span></div><p>Seasonal greens, fresh herbs, citrus dressing.</p></div></article>
+  <article class="dish"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=400&q=80" alt="Grilled main course"><div class="dish-info"><div class="dish-top"><span>Chef's grilled plate</span><span class="price">€24</span></div><p>Grilled seasonal selection with house sides.</p></div></article>
+  <article class="dish"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" alt="Pasta dish"><div class="dish-info"><div class="dish-top"><span>Signature pasta</span><span class="price">€18</span></div><p>Fresh pasta, slow-cooked sauce, parmesan.</p></div></article>
+  <article class="dish"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" alt="Roasted meat dish"><div class="dish-info"><div class="dish-top"><span>Slow-roasted special</span><span class="price">€27</span></div><p>Chef-selected cut, seasonal vegetables.</p></div></article>
+  <article class="dish"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=400&q=80" alt="Dessert with berries"><div class="dish-info"><div class="dish-top"><span>Seasonal dessert</span><span class="price">€9</span></div><p>A delicate house dessert with fresh fruit.</p></div></article>
+  <article class="dish"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80" alt="Coffee served in cup"><div class="dish-info"><div class="dish-top"><span>Barista coffee</span><span class="price">€4</span></div><p>Freshly prepared coffee, served your way.</p></div></article>
+</div></div></section>
+<section class="chef wrap"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=85" alt="Chef at work in a professional kitchen"><div><div class="eyebrow">Our philosophy</div><h2>Good food begins with care.</h2><p>We believe memorable hospitality is built on quality ingredients, thoughtful preparation and genuine service. Our menu concept celebrates familiar favourites alongside flavours inspired by kitchens around the world.</p><p>Have a dietary requirement or a special request? Let our team know when you reserve.</p><a class="btn" href="#reserve">Plan your visit</a></div></section>
+<section class="reservation" id="reserve"><div class="wrap reservation-inner"><div><div class="eyebrow">Your table awaits</div><h2>Make a reservation.</h2><p>Share your preferred date and party details. Our team will review your request and contact you to confirm the reservation.</p><p><strong>Reservation requests are not confirmed until you receive a confirmation from ZAVERO.</strong></p><p>For celebrations, private dining or special arrangements, include a note in your request.</p></div>
+<form class="form" action="https://formspree.io/f/xkjbqqgp" method="POST">
+  <input type="hidden" name="_subject" value="New ZAVERO dining reservation request">
+  <div><label for="fname">Full name *</label><input id="fname" name="Full name" autocomplete="name" required placeholder="Your full name"></div>
+  <div><label for="email">Email address *</label><input id="email" name="Email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+  <div><label for="phone">Phone / WhatsApp *</label><input id="phone" name="Phone" type="tel" required placeholder="+34 ..."></div>
+  <div><label for="country">Country of residence</label><input id="country" name="Country of residence" placeholder="Your country"></div>
+  <div><label for="date">Preferred date *</label><input id="date" name="Preferred date" type="date" required></div>
+  <div><label for="time">Preferred time *</label><input id="time" name="Preferred time" type="time" required></div>
+  <div><label for="guests">Number of guests *</label><select id="guests" name="Number of guests" required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9+</option></select></div>
+  <div><label for="occasion">Occasion</label><select id="occasion" name="Occasion"><option>Dining</option><option>Birthday</option><option>Anniversary</option><option>Business meeting</option><option>Family celebration</option><option>Other</option></select></div>
+  <div class="full"><label for="requests">Dietary needs / special requests</label><textarea id="requests" name="Special requests" placeholder="Tell us about allergies, preferences or special arrangements..."></textarea></div>
+  <p class="note">By submitting, you are requesting a reservation. Your table is not confirmed until our team contacts you.</p>
+  <button type="submit">Send reservation request</button>
+</form></div></section>
+<footer><div class="wrap foot"><div class="brand">ZAVERO<small style="display:block;letter-spacing:3px;text-align:center">HOTELS & RESTAURANTS</small></div><small>© <span id="year"></span> ZAVERO. All rights reserved.</small><small>Dining · Hospitality · Experiences</small></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();const d=document.getElementById('date');const today=new Date();d.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];</script>
+</body></html>
