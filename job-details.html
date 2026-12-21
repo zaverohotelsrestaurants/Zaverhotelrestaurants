@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Details | ZAVERO</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="navbar">
+ <a href="jobs.html"><div class="brand">ZAVERO</div><div class="brand-sub">HOTELS & RESTAURANTS</div></a>
+ <div class="nav-links"><a href="jobs.html">← ALL CAREERS</a></div>
+</nav>
+
+<header class="detail-banner">
+ <div class="eyebrow">CAREER OPPORTUNITY · SPAIN</div>
+ <h1 id="title">Job Position</h1>
+ <p id="category"></p>
+</header>
+
+<main class="container">
+ <div class="detail-grid">
+  <div>
+   <section class="panel">
+    <div class="eyebrow">THE OPPORTUNITY</div>
+    <h2>About this position</h2>
+    <p id="description"></p>
+   </section>
+   <section class="panel">
+    <h2>Key responsibilities</h2>
+    <ul id="responsibilities"></ul>
+   </section>
+   <section class="panel">
+    <h2>Experience & qualifications</h2>
+    <p id="experience"></p>
+    <ul id="skills"></ul>
+   </section>
+   <section class="panel">
+    <h2>Working conditions</h2>
+    <ul>
+     <li>Location: Spain, according to the specific vacancy.</li>
+     <li>Advertised schedule: 8 hours per day.</li>
+     <li>Actual working hours, rest days and overtime will be specified in the employment contract.</li>
+     <li>All employment is subject to applicable Spanish employment law and required work authorisation.</li>
+    </ul>
+   </section>
+  </div>
+  <aside>
+   <div class="panel">
+    <div class="eyebrow">MONTHLY GROSS SALARY ESTIMATE</div>
+    <div class="salary" id="salary"></div>
+    <p class="small-note">Indicative estimate only, not a confirmed offer. Actual pay depends on province, applicable collective agreement, contract, experience and hours.</p>
+    <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+    <p><strong>Department</strong><br><span id="sideCategory"></span></p>
+    <p><strong>Location</strong><br>Spain</p>
+    <p><strong>Experience</strong><br><span id="sideExperience"></span></p>
+    <p><strong>Schedule</strong><br>8 hours/day (advertised)</p>
+    <a id="apply" class="btn btn-green" style="width:100%;margin-top:15px">APPLY NOW →</a>
+   </div>
+  </aside>
+ </div>
+</main>
+<footer class="footer"><div class="brand">ZAVERO</div><p>HOTELS & RESTAURANTS</p></footer>
+
+<script src="assets/jobs-data.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get("job");
+const job=jobs.find(j=>j.id===id);
+if(!job){
+ document.querySelector("main").innerHTML='<div class="empty"><h2>Position not found</h2><a href="jobs.html">Browse all positions</a></div>';
+}else{
+ document.title=job.title+" | ZAVERO";
+ document.getElementById("title").textContent=job.title;
+ document.getElementById("category").textContent=job.category+" · Spain";
+ document.getElementById("description").textContent=job.description;
+ document.getElementById("salary").textContent=job.salary;
+ document.getElementById("experience").textContent="Experience requested: "+job.experience;
+ document.getElementById("sideCategory").textContent=job.category;
+ document.getElementById("sideExperience").textContent=job.experience;
+
+ [
+  job.description,
+  "Maintain professional ZAVERO service and quality standards.",
+  "Work collaboratively with colleagues and management.",
+  "Follow applicable safety, hygiene and operational procedures."
+ ].forEach(t=>{
+  const li=document.createElement("li");li.textContent=t;
+  document.getElementById("responsibilities").appendChild(li);
+ });
+ job.skills.split(".").filter(Boolean).forEach(t=>{
+  const li=document.createElement("li");li.textContent=t;
+  document.getElementById("skills").appendChild(li);
+ });
+ document.getElementById("apply").href="job-application.html?job="+encodeURIComponent(job.id);
+}
+</script>
+</body>
+</html>
