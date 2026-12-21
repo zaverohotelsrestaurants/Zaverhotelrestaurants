@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAVERO | Luxury Room Reservation</title>
+<style>
+:root{--forest:#14271f;--forest2:#203b30;--gold:#c5a46b;--gold2:#ead8b4;--paper:#f5f3ee;--ink:#1c2a23;--muted:#7a857e;--line:#e7e4dc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.top{background:var(--forest);color:#fff;padding:19px max(5vw,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between}
+.logo{font:28px Georgia,serif;letter-spacing:5px}.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold2);margin-top:5px}.topright{font-size:10px;letter-spacing:2px;color:#e6dfd2}
+.hero{background:linear-gradient(110deg,#14271fee,#14271f9c),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;text-align:center;padding:68px 20px 74px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2);font-weight:700}.hero h1{font:clamp(36px,5vw,58px) Georgia,serif;font-weight:400;margin:15px 0 12px}.hero p{max-width:620px;margin:auto;color:#e4e8e3;font-size:14px;line-height:1.8}
+.steps{max-width:1120px;margin:-25px auto 30px;padding:0 20px;position:relative}.stepbar{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 35px #15281f12;display:grid;grid-template-columns:repeat(3,1fr);padding:17px 20px}
+.step{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:12px}.step b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#f1eee7;color:#8d744b}.step.active{color:var(--forest);font-weight:700}.step.active b{background:var(--forest);color:#fff}
+.container{max-width:1160px;margin:0 auto 70px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 30px #1c2a2308;margin-bottom:20px}
+.cardhead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:21px}.card h2{font:25px Georgia,serif;font-weight:400;margin:0 0 7px}.muted{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.tag{font-size:9px;letter-spacing:1.5px;color:#927648;background:#f8f4eb;padding:8px 10px;border-radius:20px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:17px}.field:last-child{margin-bottom:0}label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;color:#59675f;margin-bottom:8px}
+input,select,textarea{width:100%;padding:13px 12px;border:1px solid #dedfd8;border-radius:8px;background:#fff;color:var(--ink);font:13px Arial;outline:none;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a46b1c}textarea{resize:vertical}
+.roomchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.roomchoice{border:1px solid var(--line);border-radius:10px;padding:12px 9px;cursor:pointer;text-align:center;transition:.18s}
+.roomchoice input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0}
+.roomchoice strong{display:block;font:15px Georgia,serif}.roomchoice small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.roomchoice.selected{border:1.5px solid var(--gold);background:#fbf8f1;box-shadow:0 0 0 2px #c5a46b17}
+.preview{border-radius:13px;overflow:hidden;background:#e8e5dc}.preview img{display:block;width:100%;height:270px;object-fit:cover;transition:opacity .2s}
+.previewinfo{background:var(--forest);color:#fff;padding:18px}.previewinfo .kicker{color:var(--gold2);font-size:9px;letter-spacing:2px}.previewinfo h3{font:26px Georgia,serif;font-weight:400;margin:7px 0}.previewinfo p{font-size:12px;color:#d4ddd7;margin:0;line-height:1.6}
+.featurelist{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.feature{font-size:10px;color:#e9e5db;border:1px solid #ffffff38;border-radius:20px;padding:6px 9px}
+.pricebox{border:1px solid var(--line);border-radius:11px;padding:15px;margin-top:15px}.price-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0eee9;font-size:12px}.price-line:last-child{border:0}.price-line span{color:var(--muted)}.total{font:26px Georgia,serif;color:#987744}
+.note{font-size:10px;line-height:1.65;color:#879189;margin:13px 0 0}
+button{width:100%;padding:16px;background:var(--forest);color:white;border:0;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer;margin-top:17px}button:hover{background:var(--forest2)}
+.trust{display:flex;gap:12px;margin-top:16px;color:var(--muted);font-size:10px;line-height:1.5}.trust span{flex:1;border-top:1px solid var(--line);padding-top:11px}
+footer{background:var(--forest);color:#b8c3bc;text-align:center;padding:25px 15px;font-size:10px;letter-spacing:1.5px}
+@media(max-width:800px){.container{grid-template-columns:1fr}.preview img{height:240px}.topright{display:none}.hero{padding:55px 20px 65px}}
+@media(max-width:480px){.card{padding:19px}.grid2{grid-template-columns:1fr;gap:0}.roomchoices{gap:6px}.roomchoice{padding:11px 5px}.roomchoice strong{font-size:13px}.step{font-size:10px;gap:6px}.stepbar{padding:13px 7px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">ZAVERO<small>HOTELS & RESTAURANTS</small></div><div class="topright">LUXURY STAYS · PERSONAL SERVICE</div></header>
+<section class="hero"><div class="eyebrow">YOUR JOURNEY BEGINS HERE</div><h1>Reserve Your Stay</h1><p>Discover thoughtfully designed rooms, refined comfort and a personal welcome. Choose your room and share your travel details below.</p></section>
+<div class="steps"><div class="stepbar"><div class="step active"><b>1</b> Choose room</div><div class="step active"><b>2</b> Guest details</div><div class="step active"><b>3</b> Review request</div></div></div>
+<main class="container">
+<div>
+<section class="card">
+<div class="cardhead"><div><h2>01. Select your room</h2><p class="muted">Choose a room number to preview its individual photograph, then select your preferred class.</p></div><span class="tag">ROOM SELECTION</span></div>
+<div class="field"><label for="roomNo">ROOM NUMBER</label><select id="roomNo">
+<option value="2502">2502 · Garden Wing</option><option value="2503">2503 · Garden Wing</option><option value="2504">2504 · Garden Wing</option><option value="9808">9808 · Signature Floor</option>
+</select><p class="muted" style="margin-top:7px">Demo room numbers only. Replace with your hotel's actual inventory.</p></div>
+<label>CHOOSE ROOM CATEGORY</label>
+<div class="roomchoices">
+<label class="roomchoice selected"><input type="radio" name="class" value="Standard" checked><strong>Standard</strong><small>Essential comfort</small></label>
+<label class="roomchoice"><input type="radio" name="class" value="First Class"><strong>First Class</strong><small>Elevated comfort</small></label>
+<label class="roomchoice"><input type="radio" name="class" value="Premium"><strong>Premium</strong><small>Signature luxury</small></label>
+</div>
+</section>
+<section class="card">
+<div class="cardhead"><div><h2>02. Your travel details</h2><p class="muted">Tell us about your visit so our team can prepare for your arrival.</p></div><span class="tag">YOUR STAY</span></div>
+<div class="grid2">
+<div class="field"><label for="arrival">CHECK-IN DATE</label><input id="arrival" type="date" required></div>
+<div class="field"><label for="departure">CHECK-OUT DATE</label><input id="departure" type="date" required></div>
+<div class="field"><label for="arrivalTime">EXPECTED ARRIVAL TIME</label><select id="arrivalTime"><option>Not sure yet</option><option>Morning (06:00–12:00)</option><option>Afternoon (12:00–18:00)</option><option>Evening (18:00–22:00)</option><option>Late night (22:00–06:00)</option></select></div>
+<div class="field"><label for="guestCount">NUMBER OF GUESTS</label><select id="guestCount"><option>1 Adult</option><option selected>2 Adults</option><option>2 Adults, 1 Child</option><option>2 Adults, 2 Children</option><option>3 Adults</option><option>4 Adults</option></select></div>
+</div>
+</section>
+<section class="card">
+<div class="cardhead"><div><h2>03. Guest information</h2><p class="muted">Please enter the details of the lead guest making this reservation.</p></div><span class="tag">GUEST PROFILE</span></div>
+<div class="grid2">
+<div class="field"><label for="firstName">FIRST NAME</label><input id="firstName" placeholder="First name" autocomplete="given-name" required></div>
+<div class="field"><label for="lastName">LAST NAME</label><input id="lastName" placeholder="Last name" autocomplete="family-name" required></div>
+<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" required></div>
+<div class="field"><label for="phone">PHONE / WHATSAPP</label><input id="phone" type="tel" placeholder="+ country code and number" required></div>
+<div class="field"><label for="nationality">NATIONALITY</label><select id="nationality"><option value="">Select nationality</option><option value="Afghanistan">Afghanistan</option>
+<option value="Albania">Albania</option>
+<option value="Algeria">Algeria</option>
+<option value="Argentina">Argentina</option>
+<option value="Australia">Australia</option>
+<option value="Austria">Austria</option>
+<option value="Azerbaijan">Azerbaijan</option>
+<option value="Bahrain">Bahrain</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Belgium">Belgium</option>
+<option value="Brazil">Brazil</option>
+<option value="Bulgaria">Bulgaria</option>
+<option value="Canada">Canada</option>
+<option value="China">China</option>
+<option value="Colombia">Colombia</option>
+<option value="Croatia">Croatia</option>
+<option value="Cyprus">Cyprus</option>
+<option value="Czechia">Czechia</option>
+<option value="Denmark">Denmark</option>
+<option value="Egypt">Egypt</option>
+<option value="Estonia">Estonia</option>
+<option value="Finland">Finland</option>
+<option value="France">France</option>
+<option value="Georgia">Georgia</option>
+<option value="Germany">Germany</option>
+<option value="Ghana">Ghana</option>
+<option value="Greece">Greece</option>
+<option value="Hungary">Hungary</option>
+<option value="India">India</option>
+<option value="Indonesia">Indonesia</option>
+<option value="Iran">Iran</option>
+<option value="Iraq">Iraq</option>
+<option value="Ireland">Ireland</option>
+<option value="Italy">Italy</option>
+<option value="Japan">Japan</option>
+<option value="Jordan">Jordan</option>
+<option value="Kenya">Kenya</option>
+<option value="Kuwait">Kuwait</option>
+<option value="Latvia">Latvia</option>
+<option value="Lebanon">Lebanon</option>
+<option value="Lithuania">Lithuania</option>
+<option value="Malaysia">Malaysia</option>
+<option value="Maldives">Maldives</option>
+<option value="Mexico">Mexico</option>
+<option value="Morocco">Morocco</option>
+<option value="Nepal">Nepal</option>
+<option value="Netherlands">Netherlands</option>
+<option value="New Zealand">New Zealand</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Norway">Norway</option>
+<option value="Oman">Oman</option>
+<option value="Pakistan">Pakistan</option>
+<option value="Philippines">Philippines</option>
+<option value="Poland">Poland</option>
+<option value="Portugal">Portugal</option>
+<option value="Qatar">Qatar</option>
+<option value="Romania">Romania</option>
+<option value="Russia">Russia</option>
+<option value="Saudi Arabia">Saudi Arabia</option>
+<option value="Serbia">Serbia</option>
+<option value="Singapore">Singapore</option>
+<option value="Slovakia">Slovakia</option>
+<option value="Slovenia">Slovenia</option>
+<option value="South Africa">South Africa</option>
+<option value="South Korea">South Korea</option>
+<option value="Spain">Spain</option>
+<option value="Sri Lanka">Sri Lanka</option>
+<option value="Sweden">Sweden</option>
+<option value="Switzerland">Switzerland</option>
+<option value="Thailand">Thailand</option>
+<option value="Tunisia">Tunisia</option>
+<option value="Türkiye">Türkiye</option>
+<option value="Ukraine">Ukraine</option>
+<option value="United Arab Emirates">United Arab Emirates</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+<option value="Vietnam">Vietnam</option></select></div>
+<div class="field"><label for="country">COUNTRY OF RESIDENCE</label><select id="country"><option value="">Select country</option><option value="Afghanistan">Afghanistan</option>
+<option value="Albania">Albania</option>
+<option value="Algeria">Algeria</option>
+<option value="Argentina">Argentina</option>
+<option value="Australia">Australia</option>
+<option value="Austria">Austria</option>
+<option value="Azerbaijan">Azerbaijan</option>
+<option value="Bahrain">Bahrain</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Belgium">Belgium</option>
+<option value="Brazil">Brazil</option>
+<option value="Bulgaria">Bulgaria</option>
+<option value="Canada">Canada</option>
+<option value="China">China</option>
+<option value="Colombia">Colombia</option>
+<option value="Croatia">Croatia</option>
+<option value="Cyprus">Cyprus</option>
+<option value="Czechia">Czechia</option>
+<option value="Denmark">Denmark</option>
+<option value="Egypt">Egypt</option>
+<option value="Estonia">Estonia</option>
+<option value="Finland">Finland</option>
+<option value="France">France</option>
+<option value="Georgia">Georgia</option>
+<option value="Germany">Germany</option>
+<option value="Ghana">Ghana</option>
+<option value="Greece">Greece</option>
+<option value="Hungary">Hungary</option>
+<option value="India">India</option>
+<option value="Indonesia">Indonesia</option>
+<option value="Iran">Iran</option>
+<option value="Iraq">Iraq</option>
+<option value="Ireland">Ireland</option>
+<option value="Italy">Italy</option>
+<option value="Japan">Japan</option>
+<option value="Jordan">Jordan</option>
+<option value="Kenya">Kenya</option>
+<option value="Kuwait">Kuwait</option>
+<option value="Latvia">Latvia</option>
+<option value="Lebanon">Lebanon</option>
+<option value="Lithuania">Lithuania</option>
+<option value="Malaysia">Malaysia</option>
+<option value="Maldives">Maldives</option>
+<option value="Mexico">Mexico</option>
+<option value="Morocco">Morocco</option>
+<option value="Nepal">Nepal</option>
+<option value="Netherlands">Netherlands</option>
+<option value="New Zealand">New Zealand</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Norway">Norway</option>
+<option value="Oman">Oman</option>
+<option value="Pakistan">Pakistan</option>
+<option value="Philippines">Philippines</option>
+<option value="Poland">Poland</option>
+<option value="Portugal">Portugal</option>
+<option value="Qatar">Qatar</option>
+<option value="Romania">Romania</option>
+<option value="Russia">Russia</option>
+<option value="Saudi Arabia">Saudi Arabia</option>
+<option value="Serbia">Serbia</option>
+<option value="Singapore">Singapore</option>
+<option value="Slovakia">Slovakia</option>
+<option value="Slovenia">Slovenia</option>
+<option value="South Africa">South Africa</option>
+<option value="South Korea">South Korea</option>
+<option value="Spain">Spain</option>
+<option value="Sri Lanka">Sri Lanka</option>
+<option value="Sweden">Sweden</option>
+<option value="Switzerland">Switzerland</option>
+<option value="Thailand">Thailand</option>
+<option value="Tunisia">Tunisia</option>
+<option value="Türkiye">Türkiye</option>
+<option value="Ukraine">Ukraine</option>
+<option value="United Arab Emirates">United Arab Emirates</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+<option value="Vietnam">Vietnam</option></select></div>
+<div class="field"><label for="city">CITY OF RESIDENCE</label><input id="city" placeholder="Your city"></div>
+<div class="field"><label for="purpose">PURPOSE OF VISIT</label><select id="purpose"><option>Leisure / Holiday</option><option>Business</option><option>Family visit</option><option>Special occasion</option><option>Other</option></select></div>
+</div>
+<div class="field"><label for="address">ADDRESS (OPTIONAL)</label><input id="address" placeholder="Street address"></div>
+<div class="field"><label for="requests">SPECIAL REQUESTS / ACCESSIBILITY NEEDS</label><textarea id="requests" rows="3" placeholder="Bed preference, airport transfer request, dietary needs, or anything else we should know..."></textarea></div>
+</section>
+</div>
+<aside>
+<section class="card" style="position:sticky;top:18px">
+<div class="cardhead"><div><h2>Your room preview</h2><p class="muted">The photo updates when you change the room number or category.</p></div></div>
+<div class="preview"><img id="roomImage" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85" alt="Selected hotel room"><div class="previewinfo"><div class="kicker" id="roomLabel">ROOM 2502 · STANDARD</div><h3 id="roomTitle">Garden Standard Room</h3><p id="roomDesc">A calm, welcoming room with thoughtful details for a relaxing stay.</p><div class="featurelist" id="features"><span class="feature">Free Wi-Fi</span><span class="feature">Air conditioning</span><span class="feature">Private bathroom</span></div></div></div>
+<div class="pricebox">
+<div class="price-line"><span>Room number</span><strong id="sumRoom">2502</strong></div>
+<div class="price-line"><span>Room category</span><strong id="sumClass">Standard</strong></div>
+<div class="price-line"><span>Price per night</span><strong id="sumRate">€95</strong></div>
+<div class="price-line"><span>Length of stay</span><strong id="sumNights">Choose dates</strong></div>
+<div class="price-line"><span>Estimated room total</span><strong class="total" id="sumTotal">—</strong></div>
+</div>
+<button id="sendRequest">SUBMIT BOOKING REQUEST</button>
+<p class="note">This form prepares an email request; it does not take payment or confirm a reservation. The hotel must verify real-time availability and confirm the final price.</p>
+<div class="trust"><span>Private guest details</span><span>Personal booking assistance</span></div>
+</section>
+</aside>
+</main>
+<footer>© ZAVERO HOTELS & RESTAURANTS · AN EXPERIENCE WORTH REMEMBERING</footer>
+<script>
+const inventory={
+ '2502':{wing:'Garden Wing',photos:{
+ Standard:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+ 'First Class':'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+ Premium:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85'}},
+ '2503':{wing:'Garden Wing',photos:{
+ Standard:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+ 'First Class':'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+ Premium:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'}},
+ '2504':{wing:'Garden Wing',photos:{
+ Standard:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+ 'First Class':'https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85',
+ Premium:'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85'}},
+ '9808':{wing:'Signature Floor',photos:{
+ Standard:'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+ 'First Class':'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=85',
+ Premium:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85'}}
+};
+const categories={
+ Standard:{rate:95,title:'Standard Room',desc:'A 
